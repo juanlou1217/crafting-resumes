@@ -75,6 +75,16 @@ class ReadmeGuideTests(unittest.TestCase):
     def test_public_packaging_and_keyword_contract_is_documented(self) -> None:
         for expected in (
             "反对事实造假，不反对专业包装",
+            "事实不伸缩，表达可以伸缩",
+            "`baseline_truthful`",
+            "`assertive_recommended`",
+            "`blocked_claims`",
+            "`fact_gap`",
+            "`interview_support_gap`",
+            "`privacy_gap`",
+            "强 claim 面试承接卡",
+            "`rehearsal_status`",
+            "`fallback_wording`",
             "JD 关键词优先",
             "禁止关键词堆砌",
             "| `keyword` | JD 原词优先",

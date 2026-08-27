@@ -15,6 +15,7 @@ SKILL_FILE = SKILL_ROOT / "SKILL.md"
 NOTICE_FILE = SKILL_ROOT / "THIRD_PARTY_NOTICES.md"
 
 EXPECTED_REFERENCES = {
+    "references/assertive-packaging-and-interview-support.md",
     "references/china-recruiting-context.md",
     "references/emphasis-and-highlighting.md",
     "references/evidence-and-truthfulness.md",
@@ -199,6 +200,9 @@ UPSTREAM_NOTICE_VALUES = (
     "https://github.com/yicLionel/Easy-Job-Tutor",
     "8b628a2865144383fd955236c16f62e686a7b0d5",
     "Copyright (c) 2026 Easy-Job-Tutor contributors",
+    "https://github.com/Doran633/GodSu-Resume",
+    "4aa85fac86b46e1b22715438352ac3e6f9ff89df",
+    "Copyright (c) 2026 lbc",
 )
 MIT_PERMISSION = (
     "Permission is hereby granted, free of charge, to any person obtaining a copy"
@@ -478,20 +482,20 @@ class SkillPackageTests(unittest.TestCase):
     ) -> None:
         self.assertEqual(playwright_violations(SKILL_ROOT), [])
 
-    def test_notices_pin_both_upstreams_and_complete_mit_text(self) -> None:
+    def test_notices_pin_all_upstreams_and_complete_mit_text(self) -> None:
         self.assertFalse(NOTICE_FILE.is_symlink())
         notice = NOTICE_FILE.read_text(encoding="utf-8")
         for value in UPSTREAM_NOTICE_VALUES:
             with self.subTest(value=value):
                 self.assertEqual(notice.count(value), 1)
-        self.assertEqual(notice.count("MIT License"), 2)
-        self.assertEqual(notice.count(MIT_PERMISSION), 2)
-        self.assertEqual(notice.count(MIT_WARRANTY), 2)
+        self.assertEqual(notice.count("MIT License"), 3)
+        self.assertEqual(notice.count(MIT_PERMISSION), 3)
+        self.assertEqual(notice.count(MIT_WARRANTY), 3)
         self.assertEqual(
             notice.count(
                 "IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE"
             ),
-            2,
+            3,
         )
 
     def test_anonymous_fixtures_contain_no_personal_tokens(self) -> None:

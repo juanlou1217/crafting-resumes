@@ -41,6 +41,18 @@ Pinned commit: 8b628a2865144383fd955236c16f62e686a7b0d5
 - `design/resume-design-principles.md`
 - `design/resume-layout-spec.md`
 
+### Doran633/GodSu-Resume
+
+Repository: https://github.com/Doran633/GodSu-Resume
+
+Pinned commit: 4aa85fac86b46e1b22715438352ac3e6f9ff89df
+
+- `SKILL.md`
+- `references/aggressive-offer-packaging.md`
+- `references/boundary-rules.md`
+- `references/claim-to-knowledge-map.md`
+- `references/packaging-output-modules.md`
+
 ## Modification summary
 
 The upstream concepts were selectively rewritten and reorganized for a truthful,
@@ -52,6 +64,11 @@ PDF delivery was changed to a native Obsidian export workflow. The
 Easy-Job-Tutor HTML builder, themes, screenshots, and real-person examples were
 not adapted or included; only the listed verification and layout concepts were
 used.
+
+GodSu-Resume's bold-packaging and interview-support concepts were rewritten as
+an evidence-bounded packaging ladder, separate fact/support/privacy gaps, and
+structured support cards. Claims that substitute technologies, inflate scope,
+invent metrics, or manufacture experience were explicitly rejected.
 
 ## License for coinluu/resume-jd-optimizer-cn
 
@@ -85,6 +102,32 @@ SOFTWARE.
 MIT License
 
 Copyright (c) 2026 Easy-Job-Tutor contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## License for Doran633/GodSu-Resume
+
+```text
+MIT License
+
+Copyright (c) 2026 lbc
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

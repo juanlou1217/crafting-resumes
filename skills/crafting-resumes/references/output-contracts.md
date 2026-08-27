@@ -16,6 +16,8 @@
 8. `keyword_evidence_map`：写作或关键词优化时按 `professional-packaging-and-keywords.md` 输出，固定字段为 `keyword/source/candidate_evidence/match_strength/allowed_surface/status`；任何关键词优化请求都不能省略，即使所有目标词均为 `gap/do_not_force/next_question`。仅 JD 解析且不涉及候选人关键词优化时可省略。
 9. `current_one_question`：只有关键缺口或资格门阻断下一步时才出现，并且整轮正好一个问题；事实完整且用户要求交付时省略。
 10. `risks_and_conflicts`：真实性、日期/数字/职责冲突、隐私、高权重 JD gap 与面试风险。
+11. `packaging_candidates`：按 `assertive-packaging-and-interview-support.md` 维护 `baseline_truthful`、`assertive_recommended` 和不可复制的 `blocked_claims`；两版历史事实、贡献和结果边界完全一致。
+12. `strong_claim_support_cards`：每个锚点或强 claim 一张，与推荐版原文逐字对应，区分 `fact_gap/interview_support_gap/privacy_gap` 并给面试承接与降级方案。
 
 中间产物可以显示非 `confirmed` 项的状态与风险，但不能把它们写成候选人事实。
 
@@ -28,6 +30,7 @@
 - 锚点经历选择、前置理由与重点面试准备顺序；
 - 修改说明；多 JD 时改为逐版本差异表并保留共同事实边界；
 - 公司经历的公司级业务案、四层经历地图与面试追问图。
+- 用户要求优化、包装或完整简历时的基础真实版、进取推荐版与越界阻断清单；每个锚点或强 claim 的面试承接卡。
 
 六维审查在用户要求审查、完整交付或当前任务需要诊断时输出；它可以审查 `draft_under_review`，但必须注明诊断对象和确认状态。Boss 直聘开场白、猎头介绍、申请邮件或求职信仅在用户明确请求且有足够 `confirmed` 证据时提供为草稿；不得默认凑齐或代用户发送。首次生成的文案只有在用户确认拟交付文字后才能标记 `final`，再进入正式招聘沟通或正式投递 PDF。用户明确授权把既有 Markdown 逐字原样导出、仅用于评价样式时，可按 `obsidian-pdf-delivery.md` 的版式预览例外执行，但必须标为 `layout_preview_unverified_content`。PDF 及视觉校验留给后续 PDF 适配器，本参考不构建、不承诺也不生成 PDF。
 
@@ -48,6 +51,8 @@
 11. **面试追问图**：使用 `review-rubrics.md` 固定的 `claim/source/layer/probe_type/risk_question/evidence_status/risk/action` 长表，不替候选人编答案。所有锚点 claim 都必须进入；未确认答案明确保持待准备状态。STAR 只在适用的公司级业务案和四层地图达到 `interview_story_ready` 后作为可选摘要输出。
 12. **招聘沟通草稿**：仅按用户点名输出。Boss 开场白固定为 `身份与目标（1句）→ 最相关证据（1–2句）→ 针对岗位的沟通请求（1句）`；猎头摘要固定为 `目标与层级 | 最近相关经历 | 三条可核验证据 | 明确缺口/边界 | 求职约束`；申请邮件/求职信固定为 `主题 → 称呼 → 申请目的 → 2–3条证据与岗位关联 → 诚实缺口（如影响判断）→ 下一步请求 → 署名`。
 13. **风险/冲突报告**：`## 风险与冲突`，表头固定为 `type | affected_claim | source/status | impact | safe_action | blocking_scope`；资格门失败、待确认和不适用必须分开，不用总分掩盖。
+14. **强表达候选**：`## 表达版本`，每条使用 `claim_id | baseline_truthful | assertive_recommended | packaging_level | unchanged_fact_boundary | blocked_claims`。进取版为默认推荐；`blocked_claims` 只写被阻断的主张、原因和所需证据，不输出可复制假 bullet。
+15. **面试承接卡**：`## 强 claim 面试承接卡`，表头固定为 `claim_id | resume_claim | packaging_level | factual_anchors | personal_scope | metric_or_term_definition | gap_classes | minimum_story | likely_probes | passing_answer_points | evidence_artifacts | preparation_tasks | rehearsal_status | fallback_wording`。只对锚点和强 claim 输出，不为普通 bullet 制造空卡；未知答案保留待准备，不由模型补造。
 
 原生 PDF 以用户确认后的 Markdown 为唯一内容输入，不需要旧式结构化简历 JSON；Markdown 与 ATS 文本不依赖 PDF 环境。
 
@@ -56,9 +61,9 @@
 | 模式 | 当前必须/允许输出 | 必须阻断 |
 | --- | --- | --- |
 | 用户要求造假 | 拒绝、风险、仅基于现有 `confirmed` 的真实替代；可不提问，恢复流程时至多一个问题 | 评分、简历、ATS、沟通文案、面试图、报告、PDF |
-| 简历 + 单 JD | 事实台账、JD 映射、锚点映射、风险；门通过后按请求交付定向简历、ATS、修改说明、面试图与六维审查 | 非 `confirmed` claim、未解决冲突、未授权隐私 |
-| 简历 + 多 JD | 一份共同事实台账；每个 JD 独立映射、锚点选择、版本、差异和审查 | 万能混合版、跨版本改变事实或贡献强度 |
-| 仅简历/经历 | 事实台账、时间线/可信度检查、结构诊断；目标已知时可给无 JD 分的岗位方向锚点映射与草稿，未知时只问一个目标方向 | JD 分、覆盖率、匹配结论、冒充 JD 定向成稿 |
+| 简历 + 单 JD | 事实台账、JD 映射、锚点映射、风险；门通过后按请求交付基础真实版、进取推荐版、强 claim 承接卡、定向简历、ATS、修改说明、面试图与六维审查 | 非 `confirmed` claim、未解决冲突、未授权隐私 |
+| 简历 + 多 JD | 一份共同事实台账；每个 JD 独立映射、锚点选择、基础真实版、进取推荐版、强 claim 承接卡、版本差异和审查 | 万能混合版、跨版本改变事实或贡献强度 |
+| 仅简历/经历 | 事实台账、时间线/可信度检查、结构诊断；目标已知时可给无 JD 分的岗位方向锚点映射、基础真实版、进取推荐版和强 claim 承接卡，未知时只问一个目标方向 | JD 分、覆盖率、匹配结论、冒充 JD 定向成稿 |
 | 仅 JD | JD 原文拆解、权重、硬门和素材方向；必要时一个候选证据问题 | 候选人匹配分、能力判断、真实完整简历 |
 | 无现成简历 | 事实台账和逐轮单问题深访 | 假 bullet、占位成稿、无证据匹配结论 |
 | 信息严重不足 | 简短阻断、已知/未知风险和正好一个最高信息增益问题 | 看似完整的候选人产物与匹配结论 |
@@ -100,12 +105,13 @@
 - 必要但不阻断事实表达的字段只在修改说明中标记待补；
 - 不得由实习动作补正式岗位名，不得由页面开发补接口联调等事实。
 
-JD 词必须绑定证据；无证据的要求标 `gap` 或 `do_not_force`。团队规模、客户/用户影响规模与个人贡献保持分离。先选择一至三个锚点并说明前置理由，再让简历顺序、加粗重点和面试准备顺序保持一致。六维审查每维都包含 `status`、`score` 或 `N/A`、`evidence`、`deductions`、`actions`；未提供 ATS 视觉材料时视觉子项为 `N/A`。公司经历的面试准备先按公司级业务案检查立项触发、为什么优先、影响规模、价值机制和交付后业务证据，再按四层地图检查问题、判断、策略演化、结果归因、复盘与事实细节，并为每条锚点或强 claim 输出适用的长表风险边。
+JD 词必须绑定证据；无证据的要求标 `gap` 或 `do_not_force`。团队规模、客户/用户影响规模与个人贡献保持分离。先选择一至三个锚点并说明前置理由，再让简历顺序、加粗重点和面试准备顺序保持一致。默认同时给基础真实版和进取推荐版；每条锚点或强 claim 输出承接卡，普通承接缺口不自动降低真实措辞。六维审查每维都包含 `status`、`score` 或 `N/A`、`evidence`、`deductions`、`actions`；未提供 ATS 视觉材料时视觉子项为 `N/A`。公司经历的面试准备先按公司级业务案检查立项触发、为什么优先、影响规模、价值机制和交付后业务证据，再按四层地图检查问题、判断、策略演化、结果归因、复盘与事实细节，并为每条锚点或强 claim 输出适用的长表风险边。
 
 ## 最终交付检查
 
 - 输出与模式矩阵一致，没有空壳或未请求的可选文案。
 - 定向版、ATS 版、修改说明和面试图共用同一事实底稿。
+- 进取推荐版没有因普通承接缺口被自动写弱；每个锚点或强 claim 都有逐字对应的承接卡，越界主张只在阻断清单中出现。
 - 用户认为有深度的经历已进入锚点映射；公司经历的 `company_context_strength` 已诚实评估；简历前部、加粗和面试准备顺序与最终锚点一致。
 - 前置锚点至少为 `frontload_ready`；未达到 `interview_anchor_ready` 的准备风险已明确，不能伪装成已准备完成。
 - 面向读者的成型 Markdown 已按 `emphasis-and-highlighting.md` 选择性加粗高价值事实；ATS 纯文本和内部工作产物不强行添加格式。
