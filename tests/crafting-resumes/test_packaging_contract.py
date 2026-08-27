@@ -15,6 +15,37 @@ TRUTHFULNESS_FILE = (
     ROOT
     / "skills/crafting-resumes/references/evidence-and-truthfulness.md"
 )
+ASSERTIVE_REFERENCE_FILE = (
+    ROOT
+    / "skills/crafting-resumes/references/"
+    "assertive-packaging-and-interview-support.md"
+)
+OUTPUT_CONTRACT_FILE = (
+    ROOT / "skills/crafting-resumes/references/output-contracts.md"
+)
+EXPERIENCE_FILE = (
+    ROOT / "skills/crafting-resumes/references/experience-interview.md"
+)
+RESUME_WRITING_FILE = (
+    ROOT / "skills/crafting-resumes/references/resume-writing.md"
+)
+
+SUPPORT_CARD_FIELDS = (
+    "claim_id",
+    "resume_claim",
+    "packaging_level",
+    "factual_anchors",
+    "personal_scope",
+    "metric_or_term_definition",
+    "gap_classes",
+    "minimum_story",
+    "likely_probes",
+    "passing_answer_points",
+    "evidence_artifacts",
+    "preparation_tasks",
+    "rehearsal_status",
+    "fallback_wording",
+)
 
 EVIDENCE_GATE_ROWS = (
     "| `负责` | 直接承担命名任务或交付物 | `承担`、`参与`、`支持` |",
@@ -35,8 +66,13 @@ class PackagingContractTests(unittest.TestCase):
         packaging_index = skill_text.index(
             "professional-packaging-and-keywords.md"
         )
+        assertive_index = skill_text.index(
+            "assertive-packaging-and-interview-support.md"
+        )
         self.assertLess(packaging_index, skill_text.index("jd-mapping.md"))
         self.assertLess(packaging_index, skill_text.index("resume-writing.md"))
+        self.assertLess(assertive_index, skill_text.index("jd-mapping.md"))
+        self.assertLess(assertive_index, skill_text.index("resume-writing.md"))
 
     def test_reference_defines_principle_and_allowed_transformations(self) -> None:
         reference_text = REFERENCE_FILE.read_text(encoding="utf-8")
@@ -119,6 +155,80 @@ class PackagingContractTests(unittest.TestCase):
         self.assertIn(
             "不得擅自用“后”“因此”“带来”“使得”连接",
             reference_text,
+        )
+
+    def test_assertive_packaging_defines_versions_and_levels(self) -> None:
+        reference_text = ASSERTIVE_REFERENCE_FILE.read_text(encoding="utf-8")
+
+        for expected in (
+            "事实不伸缩，表达可以伸缩",
+            "`baseline_truthful`",
+            "`assertive_recommended`",
+            "`blocked_claims`",
+            "`P1_fact_compression`",
+            "`P2_scope_framing`",
+            "`P3_market_translation`",
+            "`P4_assertive_positioning`",
+        ):
+            with self.subTest(expected=expected):
+                self.assertIn(expected, reference_text)
+
+    def test_fact_support_and_privacy_gaps_are_separate(self) -> None:
+        reference_text = ASSERTIVE_REFERENCE_FILE.read_text(encoding="utf-8")
+        truthfulness_text = TRUTHFULNESS_FILE.read_text(encoding="utf-8")
+
+        for expected in (
+            "`fact_gap`",
+            "`interview_support_gap`",
+            "`privacy_gap`",
+        ):
+            with self.subTest(expected=expected):
+                self.assertIn(expected, reference_text)
+                self.assertIn(expected, truthfulness_text)
+        self.assertIn(
+            "不得仅因此自动降级",
+            reference_text,
+        )
+
+    def test_every_strong_claim_has_complete_interview_support_card(self) -> None:
+        reference_text = ASSERTIVE_REFERENCE_FILE.read_text(encoding="utf-8")
+        output_text = OUTPUT_CONTRACT_FILE.read_text(encoding="utf-8")
+
+        for field in SUPPORT_CARD_FIELDS:
+            with self.subTest(field=field):
+                self.assertIn(f"`{field}`", reference_text)
+                self.assertIn(field, output_text)
+        self.assertIn("每条强 claim 使用以下固定字段", reference_text)
+        self.assertIn("## 强 claim 面试承接卡", output_text)
+
+    def test_interview_support_does_not_retroactively_create_facts(self) -> None:
+        reference_text = ASSERTIVE_REFERENCE_FILE.read_text(encoding="utf-8")
+
+        for expected in (
+            "参与接口联调不等于拥有核心模块",
+            "不等于并发用户、QPS 或高并发",
+            "不等于历史上使用过它",
+            "不等于已交付、上线或被采用",
+            "多个项目累计 Stars 必须明确",
+        ):
+            with self.subTest(expected=expected):
+                self.assertIn(expected, reference_text)
+
+    def test_resume_claim_and_interview_support_readiness_are_separate(self) -> None:
+        experience_text = EXPERIENCE_FILE.read_text(encoding="utf-8")
+        resume_text = RESUME_WRITING_FILE.read_text(encoding="utf-8")
+
+        for expected in (
+            "`resume_claim_ready`",
+            "`interview_support_ready`",
+            "`interview_story_ready`",
+        ):
+            with self.subTest(expected=expected):
+                self.assertIn(expected, experience_text)
+        self.assertIn("面试准备不足不自动触发降级", resume_text)
+        self.assertNotIn(
+            "不能把未准备好的强 claim 当视觉中心",
+            resume_text,
         )
 
 

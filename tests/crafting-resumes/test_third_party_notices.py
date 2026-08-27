@@ -41,6 +41,16 @@ EASY_JOB_TUTOR_FILES = (
     "design/resume-layout-spec.md",
 )
 
+GODSU_REPOSITORY = "https://github.com/Doran633/GodSu-Resume"
+GODSU_COMMIT = "4aa85fac86b46e1b22715438352ac3e6f9ff89df"
+GODSU_FILES = (
+    "SKILL.md",
+    "references/aggressive-offer-packaging.md",
+    "references/boundary-rules.md",
+    "references/claim-to-knowledge-map.md",
+    "references/packaging-output-modules.md",
+)
+
 MIT_BODY = """Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
@@ -72,6 +82,13 @@ Copyright (c) 2026 Easy-Job-Tutor contributors
 
 {MIT_BODY}"""
 EASY_JOB_TUTOR_COPYRIGHT = "Copyright (c) 2026 Easy-Job-Tutor contributors"
+
+GODSU_LICENSE = f"""MIT License
+
+Copyright (c) 2026 lbc
+
+{MIT_BODY}"""
+GODSU_COPYRIGHT = "Copyright (c) 2026 lbc"
 
 
 class ThirdPartyNoticesTests(unittest.TestCase):
@@ -143,6 +160,11 @@ class ThirdPartyNoticesTests(unittest.TestCase):
         easy_job_tutor_adapted = self.extract_section(
             notice,
             "### yicLionel/Easy-Job-Tutor",
+            "### Doran633/GodSu-Resume",
+        )
+        godsu_adapted = self.extract_section(
+            notice,
+            "### Doran633/GodSu-Resume",
             "## Modification summary",
         )
         resume_license = self.extract_section(
@@ -153,6 +175,11 @@ class ThirdPartyNoticesTests(unittest.TestCase):
         easy_job_tutor_license = self.extract_section(
             notice,
             "## License for yicLionel/Easy-Job-Tutor",
+            "## License for Doran633/GodSu-Resume",
+        )
+        godsu_license = self.extract_section(
+            notice,
+            "## License for Doran633/GodSu-Resume",
             None,
         )
 
@@ -168,6 +195,12 @@ class ThirdPartyNoticesTests(unittest.TestCase):
             EASY_JOB_TUTOR_COMMIT,
             EASY_JOB_TUTOR_FILES,
         )
+        self.assert_adapted_section(
+            godsu_adapted,
+            GODSU_REPOSITORY,
+            GODSU_COMMIT,
+            GODSU_FILES,
+        )
         self.assert_license_section(
             resume_license,
             RESUME_COPYRIGHT,
@@ -178,10 +211,17 @@ class ThirdPartyNoticesTests(unittest.TestCase):
             EASY_JOB_TUTOR_COPYRIGHT,
             EASY_JOB_TUTOR_LICENSE,
         )
+        self.assert_license_section(
+            godsu_license,
+            GODSU_COPYRIGHT,
+            GODSU_LICENSE,
+        )
         self.assertIn("selectively rewritten", notice)
         self.assertIn("native Obsidian", notice)
         self.assertNotIn("build_resume_pdf.py", notice)
-        self.assertEqual(notice.count(MIT_BODY), 2)
+        self.assertIn("evidence-bounded packaging ladder", notice)
+        self.assertIn("manufacture experience were explicitly rejected", notice)
+        self.assertEqual(notice.count(MIT_BODY), 3)
 
     @staticmethod
     def swap_values(notice: str, first: str, second: str) -> str:
@@ -201,6 +241,10 @@ class ThirdPartyNoticesTests(unittest.TestCase):
             (RESUME_COMMIT, EASY_JOB_TUTOR_COMMIT),
             (RESUME_COPYRIGHT, EASY_JOB_TUTOR_COPYRIGHT),
             (RESUME_LICENSE, EASY_JOB_TUTOR_LICENSE),
+            (EASY_JOB_TUTOR_REPOSITORY, GODSU_REPOSITORY),
+            (EASY_JOB_TUTOR_COMMIT, GODSU_COMMIT),
+            (EASY_JOB_TUTOR_COPYRIGHT, GODSU_COPYRIGHT),
+            (EASY_JOB_TUTOR_LICENSE, GODSU_LICENSE),
         )
         for first, second in source_value_pairs:
             with self.subTest(first=first.splitlines()[0]):
